@@ -1,0 +1,58 @@
+{
+  "project": "AutozoneScraper",
+  "prepared_date": "2026-12-10",
+  "source_baseline": "AutoZone Mexico V8.8 / existing CLI adaptation",
+  "entrypoints": {
+    "python": "autozone_scraper.py",
+    "notebook": "AutozoneScraper_V8_8.ipynb",
+    "cli_launcher": "run.ps1",
+    "notebook_launcher": "open-jupyter.cmd"
+  },
+  "reading_order": [
+    "README.md",
+    "AGENTS.md",
+    "docs/RECREATE.md",
+    "docs/PROVENANCE.md",
+    "docs/VALIDATION.md"
+  ],
+  "source_provenance": "docs/source-manifest.json",
+  "input": {
+    "file": "parts.csv",
+    "columns": [
+      "PartNumber",
+      "ProductURL"
+    ],
+    "template_only": true
+  },
+  "configuration": {
+    "location": "Top-level constants in the chosen entrypoint",
+    "reference": "examples/config.example.json",
+    "json_loaded": false
+  },
+  "outputs": [
+    "prices_run.csv",
+    "prices_history.csv",
+    "state.json"
+  ],
+  "environment": {
+    "python_validation": "3.14.5",
+    "runtime_lock_available": false,
+    "historical_lock_available": false,
+    "requirements": "requirements.txt",
+    "notebook_requirements": "requirements-notebook.txt",
+    "recreate": "docs/RECREATE.md"
+  },
+  "validation": {
+    "offline_tests": 12,
+    "fresh_install_performed": false,
+    "new_live_run_performed": false,
+    "live_baseline": "No fresh live website validation"
+  },
+  "public_adaptations": [
+    "Updated source provenance comment",
+    "Replaced notebook prose/metadata without changing code cells",
+    "Added launchers, setup documentation, fictional examples, offline tests"
+  ],
+  "privacy": "No credentials, company dataset, browser state, private conversation or machine-specific path is required or included.",
+  "continuation": "Read technical docs; recreate environment only when authorized, use offline checks first, and obtain a live scope before website testing."
+}

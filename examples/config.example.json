@@ -1,0 +1,15 @@
+{
+  "note": "Reference only: edit constants in the Python script or notebook. This file is not loaded.",
+  "INPUT_CSV": "parts.csv",
+  "HISTORY_CSV": "prices_history.csv",
+  "RUN_CSV": "prices_run.csv",
+  "STORAGE_STATE_PATH": "state.json",
+  "HEADLESS": false,
+  "PRODUCTS_PER_CTX": 20,
+  "WAIT_TIMEOUT_MS": 20000,
+  "DELAY_RANGE_SEC": [
+    3,
+    6
+  ],
+  "CURRENCY": "MXN"
+}

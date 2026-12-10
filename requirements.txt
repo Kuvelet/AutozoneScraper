@@ -1,0 +1,3 @@
+# Historical dependency versions were not recorded; resolve and validate on the target machine.
+pandas
+playwright

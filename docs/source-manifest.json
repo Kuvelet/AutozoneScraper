@@ -1,0 +1,21 @@
+{
+  "project": "AutozoneScraper",
+  "prepared_date": "2026-12-10",
+  "source_files": [
+    {
+      "path": "AutozoneScraper/autozone_scraper.py",
+      "sha256": "ed955b593df2cf95bfc4dcec62ed11115098d5b9e8472f52e4a8adeead9ac036"
+    },
+    {
+      "path": "AutozoneScraper/AutozoneScraper_V8_8.ipynb",
+      "sha256": "44833de5ba95f48453ac4c805f488df327f6d6914ed5f028184a8fbe664872a5"
+    }
+  ],
+  "originals_modified": false,
+  "scraper_behavior_changes": [],
+  "packaging_changes": [
+    "Source provenance comment references public documentation.",
+    "Notebook prose and machine metadata replaced; code cells unchanged and outputs empty.",
+    "New portable launchers, recreation docs, fictional examples and offline tests."
+  ]
+}

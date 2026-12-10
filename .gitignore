@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
+.env.*
+!.env.example
+state.json
+storage_state.json
+*.log
+*.zip
+diagnostics/
+artifacts/
+*.csv
+!parts.csv
+!examples/*.csv

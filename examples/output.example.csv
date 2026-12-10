@@ -1,0 +1,2 @@
+ts_utc,site,store_name,currency,itemtitle,sku,part_no,part_number,price_raw,price_numeric,product_url
+2026-01-15T12:00:00+00:00,autozone_mx,Example store,MXN,Example component,DEMO-SKU-1,DEMO-MFG-1,DEMO-100,$249.00,249.0,https://example.invalid/p/demo-100

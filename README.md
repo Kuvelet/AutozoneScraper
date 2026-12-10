@@ -1,60 +1,44 @@
 # AutoZone Mexico Store-Based Price Scraping
 
-**A browser-automation workflow that collects AutoZone Mexico prices together with the product identifiers, source page, and selected-store context needed to interpret them.**
+Python browser scraper for AutoZone Mexico product and pricing data. Accepts part numbers or product URLs and saves observations with product identifiers and recorded store context.
 
-I built this project to turn a list of parts into structured observations, combining manual store selection with automated product navigation, extraction, and saving.
+## Input and output
 
-## The business problem
+Input is a CSV with a `PartNumber` column and an optional `ProductURL` column. The browser allows 30 seconds for manual store selection before processing the list.
 
-Parts pricing research involves more than finding a currency amount. The researcher needs to know which product was opened, which identifier belongs to the retailer, and which store was selected. Those details become harder to track when working through a list in a browser.
+Records contain the requested number, page part number, retailer SKU (stock-keeping unit), title, source URL, store label, UTC timestamp, and price as text and a numeric value. The currency label is fixed to MXN.
 
-A **SKU, or stock-keeping unit**, identifies a retailer's listing. It can differ from the manufacturer's part number and from the search input. Preserving those fields separately makes the resulting data easier to examine and compare.
+- `prices_history.csv`: appends attempted observations across runs.
+- `prices_run.csv`: the current run's accumulated results.
 
-## What I built
+Requested numbers, manufacturer part numbers, and retailer SKUs remain separate. Handled navigation failures are also represented in the output.
 
-The Python scraper accepts part numbers or direct product URLs. It opens AutoZone Mexico in a visible browser, allows 30 seconds for store selection, and works through the input list.
+## Implementation
 
-Each observation records the product title, retailer SKU, page part number, requested number, source URL, store label, UTC timestamp, and price. The price is retained as text and a numeric value, with an MXN currency label for the Mexico workflow.
+The scraper opens a supplied product URL or searches for the requested number, extracts fields from the rendered page, and saves after each input. Browser cookies and local storage are saved to `state.json` and loaded when the browser context is periodically replaced.
 
-When a search leads to a different retailer SKU, both identifiers remain available alongside the source link.
+The store label is cached. Search navigation can select the first result, and fallback extraction can select unrelated text; the detailed behavior is documented below.
 
-## How it works
-
-1. **Establish store context.** Open the site, allow manual store selection, read the store label, and save cookies and local storage.
-2. **Find the product.** Visit the supplied URL or search for the requested number, then open a product page.
-3. **Read the rendered page.** Extract the title, SKU, part number, and price using targeted page elements with fallback searches.
-4. **Save each attempted observation.** Append its record to history and refresh the current-run CSV. Handled navigation errors remain represented in the output.
-5. **Continue with saved state.** Periodically replace the browser context and load its saved state, refreshing that state after normal extraction.
-
-## Technologies and system design
-
-| Technology | Role |
+| Technology | Use |
 |---|---|
-| Python and asyncio | Coordinate the sequential browser workflow |
-| Playwright and Chromium | Navigate rendered pages and manage browser state |
-| pandas | Read input identifiers as text |
-| Python CSV tools | Append history and update the run snapshot |
-| JupyterLab | Provide a notebook interface to the same implementation |
+| Python / asyncio | Sequential collection workflow |
+| Playwright / Chromium | Page navigation and browser state |
+| pandas | Input reading |
+| Python CSV tools | History appends and run snapshots |
+| JupyterLab | Notebook interface |
 
-The main path is **input list → store selection → product navigation → extraction → history and run CSVs**. Saved browser state connects the initial store-selection step to replacement browser contexts.
+## My work
 
-## My contribution
+I defined the store-selection step and output fields, kept the product identifiers separate, and refined price extraction, saving, and browser-state handling. Development used AI coding assistance.
 
-I defined the store-aware collection requirements and refined them through development with AI coding assistance. My decisions included preserving the manual store step, keeping the three product identifiers separate, cleaning the price token, saving after every input, and retaining browser state across context replacement. These choices keep the collected records understandable.
+## Verification
 
-## Why it matters
+The repository contains the complete V8.8 script and matching notebook. Recorded validation includes 12 passing offline tests covering selected extraction, saving, error-handling, and state-management functions with controlled browser substitutes. These checks do not establish current live-site compatibility or selected-store retention.
 
-The CSV connects a price to its product page and recorded store context. It gives a researcher a consistent way to review a list of parts without assembling the fields separately afterward. The retained identifiers and source links support investigation of questionable results before pricing analysis.
+## References
 
-## Current scope
-
-This repository preserves the complete **V8.8** script and notebook, with documentation and **12 passing offline tests**. The tests exercise selected source functions for extraction, saving, error handling, and state management using controlled substitutes for the browser.
-
-Product and store context still require review: navigation can select the first search result, fallback extraction can select unrelated text, and the store label is cached. The offline checks characterize these behaviors; current live-site operation has not been revalidated. Supporting notes retain the detailed findings.
-
-## Technical review
-
-- [Browser workflow and extraction](autozone_scraper.py) and [notebook](AutozoneScraper_V8_8.ipynb)
-- [Validation evidence](docs/VALIDATION.md) and [implementation review points](docs/RECREATE.md#limitations-and-future-review)
+- [Python source](autozone_scraper.py) and [notebook](AutozoneScraper_V8_8.ipynb)
+- [Validation evidence](docs/VALIDATION.md)
+- [Implementation behavior and review points](docs/RECREATE.md#limitations-and-future-review)
 - [Source provenance and public adaptations](docs/PROVENANCE.md)
-- [The five-site collection project](https://kuvelet.github.io/portfolio/scraping/)
+- [Five-scraper project overview](https://kuvelet.github.io/portfolio/scraping/)

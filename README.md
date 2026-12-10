@@ -31,10 +31,6 @@ The store label is cached. Search navigation can select the first result, and fa
 
 I defined the store-selection step and output fields, kept the product identifiers separate, and refined price extraction, saving, and browser-state handling. Development used AI coding assistance.
 
-## Verification
-
-The repository contains the complete V8.8 script and matching notebook. Recorded validation includes 12 passing offline tests covering selected extraction, saving, error-handling, and state-management functions with controlled browser substitutes. These checks do not establish current live-site compatibility or selected-store retention.
-
 ## References
 
 - [Python source](autozone_scraper.py) and [notebook](AutozoneScraper_V8_8.ipynb)
